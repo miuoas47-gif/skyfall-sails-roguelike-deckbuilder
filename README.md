@@ -6,12 +6,14 @@
 
 **One click and you're playing.** You are a sky-pirate captain sailing a branching map of floating islands toward Admiral Vane, the Sky Tyrant. A complete, dependency-free roguelike deckbuilder in three files — no build step, no network calls, works offline.
 
-![Title screen](screenshot-title.png)
-![Combat](screenshot-combat.png)
+![Combat](screenshots/1-combat.png)
+![Island map](screenshots/2-map.png)
+![Title screen](screenshots/3-title.png)
+![Card reward](screenshots/4-reward.png)
 
 ## Play in 10 seconds
 
-Open `index.html` in any browser and click the big red **▶ START SAILING** button. That's it.
+Open `game/index.html` in any browser and click the big red **▶ START SAILING** button. That's it.
 
 1. **Click cards to play them** — you get ⚡3 Energy every turn. Attacks hit enemies; 🛡️ Block stops their hits.
 2. **Read enemy intents** — every enemy shows exactly what it will do next ("⚔️ Will hit you for 9"), so every turn is a real decision.
@@ -34,17 +36,19 @@ The first fight is a gentle tutorial against one angry sky-gull, with step-by-st
 ## Run it
 
 ```sh
-node main.ts        # copies index.html + game.js + style.css to $MAKEFUN_OUTPUT_DIR or ./out
+node main.ts        # copies game/ + screenshots/ to $MAKEFUN_OUTPUT_DIR or ./out and writes dossier.json
 ```
 
-Then open the copied `index.html`. Or simply open `index.html` in this repo directly.
+Then open the copied `game/index.html`. Or simply open `game/index.html` in this repo directly.
 
 ## Files
 
-- `index.html` — page shell
-- `game.js` — the entire game (data, engine, UI; also exportable for headless bot tests)
-- `style.css` — bright sky-pirate styling
-- `main.ts` — Node entrypoint (no args, exit 0, byte-identical copies)
+- `game/index.html` — page shell
+- `game/game.js` — the entire game (data, engine, UI; also exportable for headless bot tests)
+- `game/style.css` — bright sky-pirate styling
+- `screenshots/` — 1-combat (cover), 2-map, 3-title, 4-reward
+- `vendor/makefun-game.ts` — vendored make.fun dossier library (unchanged from the kit)
+- `main.ts` — Node entrypoint (no args, exit 0, byte-identical copies + dossier.json)
 
 ---
 
